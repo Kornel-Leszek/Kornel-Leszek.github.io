@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Cena i ilość</title>
+</head>
+<body>
+
+    <h2>Formularz – Cena i ilość</h2>
+
+    <form method="POST" action="">
+
+        1. Produkt:
+        <input type="text" name="produkt"><br><br>
+
+        2. Cena za sztukę (zł):
+        <input type="number" step="0.01" name="cena"><br><br>
+
+        3. Ilość:
+        <input type="number" name="ilosc"><br><br>
+
+        4. Rabat (%):
+        <input type="number" name="rabat"><br><br>
+
+        5. Koszt dostawy (zł):
+        <input type="number" step="0.01" name="dostawa"><br><br>
+
+        6. Imię kupującego:
+        <input type="text" name="imie"><br><br>
+
+        7. Miasto:
+        <input type="text" name="miasto"><br><br>
+
+        8. Sposób płatności:
+        <select name="platnosc">
+            <option value="Gotówka">Gotówka</option>
+            <option value="Karta">Karta</option>
+            <option value="BLIK">BLIK</option>
+        </select><br><br>
+
+        <input type="submit" name="oblicz" value="Oblicz cenę">
+
+    </form>
+
+    <?php
+
+    if (isset($_POST['oblicz'])) {
+
+        $produkt = $_POST['produkt'];
+        $cena = (float) $_POST['cena'];
+        $ilosc = (int) $_POST['ilosc'];
+        $rabat = (float) $_POST['rabat'];
+        $dostawa = (float) $_POST['dostawa'];
+        $imie = $_POST['imie'];
+        $miasto = $_POST['miasto'];
+        $platnosc = $_POST['platnosc'];
+
+        $suma = $cena * $ilosc;
+        $kwotaRabatu = $suma * $rabat / 100;
+        $doZaplaty = $suma - $kwotaRabatu + $dostawa;
+
+        echo "<h3>Wynik obliczeń:</h3>";
+        echo "Produkt: $produkt <br>";
+        echo "Kupujący: $imie <br>";
+        echo "Miasto: $miasto <br>";
+        echo "Cena za sztukę: $cena zł <br>";
+        echo "Ilość: $ilosc <br>";
+        echo "Rabat: $rabat % <br>";
+        echo "Dostawa: $dostawa zł <br>";
+        echo "Płatność: $platnosc <br>";
+
+        echo "<h3>Do zapłaty: "
+            . number_format($doZaplaty, 2, ',', ' ')
+            . " zł</h3>";
+    }
+
+    ?>
+
+</body>
+</html>
