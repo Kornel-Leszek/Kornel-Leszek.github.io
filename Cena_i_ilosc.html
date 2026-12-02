@@ -1,80 +1,56 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <title>Cena i ilość</title>
+    <title>Lista zakupów</title>
 </head>
 <body>
 
-    <h2>Formularz – Cena i ilość</h2>
+<h2>Lista zakupów</h2>
 
-    <form method="POST" action="">
+<form method="post">
 
-        1. Produkt:
-        <input type="text" name="produkt"><br><br>
-
-        2. Cena za sztukę (zł):
-        <input type="number" step="0.01" name="cena"><br><br>
-
-        3. Ilość:
-        <input type="number" name="ilosc"><br><br>
-
-        4. Rabat (%):
-        <input type="number" name="rabat"><br><br>
-
-        5. Koszt dostawy (zł):
-        <input type="number" step="0.01" name="dostawa"><br><br>
-
-        6. Imię kupującego:
-        <input type="text" name="imie"><br><br>
-
-        7. Miasto:
-        <input type="text" name="miasto"><br><br>
-
-        8. Sposób płatności:
-        <select name="platnosc">
-            <option value="Gotówka">Gotówka</option>
-            <option value="Karta">Karta</option>
-            <option value="BLIK">BLIK</option>
-        </select><br><br>
-
-        <input type="submit" name="oblicz" value="Oblicz cenę">
-
-    </form>
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Produkt</th>
+        <th>Cena (zł)</th>
+        <th>Ilość (szt.)</th>
+    </tr>
 
     <?php
+    $produkty = ["Chleb", "Mleko", "Masło", "Ser"];
+    $suma = 0;
 
-    if (isset($_POST['oblicz'])) {
+    foreach ($produkty as $i => $produkt) {
+        echo "<tr>";
+        echo "<td>$produkt</td>";
+        echo "<td><input type='number' step='0.01' min='0' name='cena[]' required></td>";
+        echo "<td><input type='number' min='0' name='ilosc[]' required></td>";
+        echo "</tr>";
+    }
+    ?>
 
-        $produkt = $_POST['produkt'];
-        $cena = (float) $_POST['cena'];
-        $ilosc = (int) $_POST['ilosc'];
-        $rabat = (float) $_POST['rabat'];
-        $dostawa = (float) $_POST['dostawa'];
-        $imie = $_POST['imie'];
-        $miasto = $_POST['miasto'];
-        $platnosc = $_POST['platnosc'];
+</table>
 
-        $suma = $cena * $ilosc;
-        $kwotaRabatu = $suma * $rabat / 100;
-        $doZaplaty = $suma - $kwotaRabatu + $dostawa;
+<br>
+<input type="submit" name="oblicz" value="Oblicz koszt">
 
-        echo "<h3>Wynik obliczeń:</h3>";
-        echo "Produkt: $produkt <br>";
-        echo "Kupujący: $imie <br>";
-        echo "Miasto: $miasto <br>";
-        echo "Cena za sztukę: $cena zł <br>";
-        echo "Ilość: $ilosc <br>";
-        echo "Rabat: $rabat % <br>";
-        echo "Dostawa: $dostawa zł <br>";
-        echo "Płatność: $platnosc <br>";
+</form>
 
-        echo "<h3>Do zapłaty: "
-            . number_format($doZaplaty, 2, ',', ' ')
-            . " zł</h3>";
+<?php
+if (isset($_POST['oblicz'])) {
+
+    $ceny = $_POST['cena'];
+    $ilosci = $_POST['ilosc'];
+
+    for ($i = 0; $i < 4; $i++) {
+        $suma += $ceny[$i] * $ilosci[$i];
     }
 
-    ?>
+    echo "<h3>Całkowity koszt zakupów: " . number_format($suma, 2, ',', ' ') . " zł</h3>";
+}
+?>
 
 </body>
 </html>
